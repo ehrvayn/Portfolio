@@ -93,7 +93,7 @@ function TechStack() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 overflow-y-auto sm:h-[450px] md:h-[450px] lg:h-[430px] xl:h-[300px] 2xl:h-[320px] custom-scroll pb-4 pr-2">
+      <div className="flex flex-col gap-3 overflow-y-auto sm:h-[450px] md:h-[450px] lg:h-[430px] xl:h-[300px] 2xl:h-[320px] custom-scroll pb-4 px-2">
         {SECTIONS.map((section) => (
           <div key={section.label}>
             <div className="flex items-center gap-2 mb-2">
