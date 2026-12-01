@@ -1,4 +1,7 @@
-# Ehrvayn Rayven P. Olivera // Portfolio
+<h1>
+  <img src="https://res.cloudinary.com/dlvcjwfjm/image/upload/v1796115887/ProfilePicSample.jpg" alt="InterviewSpark logo" height="48" align="absmiddle">
+  Ehrvayn Rayven P. Olivera // Portfolio
+</h1>
 
 A personal portfolio website built with React, Vite, and Tailwind CSS. Features a clean, responsive design with dark mode support and an AI-powered chatbot.
 
