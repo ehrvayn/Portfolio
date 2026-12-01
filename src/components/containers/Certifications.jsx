@@ -11,12 +11,12 @@ function Certifications() {
 
   const certifications = [
     {
-      name: "JavaScript Developer Certification 2026",
+      name: "JavaScript Developer 2026",
       issuer: "freeCodeCamp",
       img: JSCert,
     },
     {
-      name: "Responsive Web Design Developer Certification 2026",
+      name: "Responsive Web Design Developer 2026",
       issuer: "freeCodeCamp",
       img: responsiveCert,
     },
