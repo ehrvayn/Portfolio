@@ -105,7 +105,7 @@ function Container1() {
               darkMode ? "text-gray-200" : "text-gray-900"
             }`}
           >
-            Aspiring Full Stack Developer
+            Software Developer | AI Augmented Developer
           </p>
 
           <div
