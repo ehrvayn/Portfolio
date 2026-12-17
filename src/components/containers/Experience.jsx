@@ -21,13 +21,13 @@ function Experience() {
 
   return (
     <div
-      className={`flex flex-col p-6 flex-1 backdrop-blur-sm border ${
+      className={`flex flex-col py-4 px-3 sm:py-6 sm:px-6 flex-1 backdrop-blur-sm border ${
         darkMode
           ? "bg-[#17171a] border-gray-500/40 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
           : "bg-white border-gray-500/40 shadow-[0_4px_12px_rgba(0,0,0,0.08)]"
       }`}
     >
-      <div className="flex flex-col gap-4 flex-1 min-h-0">
+      <div className="flex flex-col flex-1 min-h-0">
         <div className="flex items-start justify-between shrink-0">
           <div>
             <div className="flex items-center gap-3 mb-1">
@@ -42,7 +42,7 @@ function Experience() {
           </div>
         </div>
 
-        <div className="flex flex-col p-1 overflow-y-auto flex-1 min-h-0 custom-scroll">
+        <div className="flexflex-col p-1 overflow-y-auto flex-1 min-h-0 custom-scroll">
           <div className="relative">
             {experiences.map((item, index) => (
               <div key={index} className={`relative pl-6 py-3 `}>

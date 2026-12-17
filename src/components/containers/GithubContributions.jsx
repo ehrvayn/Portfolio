@@ -77,7 +77,7 @@ export default function GithubContributions() {
           : "bg-white border-gray-500/40 shadow-[0_4px_12px_rgba(0,0,0,0.08)]"
       }`}
     >
-      <div className="flex px-6 sm:px-0 justify-between items-center pb-5 gap-3">
+      <div className="flex px-3 sm:px-0 justify-between items-center pb-5 gap-3">
         <h2
           className={`text-sm sm:text-base md:text-lg lg:text-lg xl:text-xl  uppercase font-mono font-bold tracking-tight ${
             darkMode ? "text-gray-200" : "text-gray-900"

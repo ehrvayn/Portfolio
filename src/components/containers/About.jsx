@@ -5,7 +5,7 @@ function About() {
 
   return (
     <div
-      className={`flex flex-col p-6 shrink-0 backdrop-blur-sm border ${
+      className={`flex flex-col py-4 px-3 sm:py-6 sm:px-6 shrink-0 backdrop-blur-sm border ${
         darkMode
           ? "bg-[#17171a] border-gray-500/40 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
           : "bg-white border-gray-500/40 shadow-[0_4px_12px_rgba(0,0,0,0.08)]"

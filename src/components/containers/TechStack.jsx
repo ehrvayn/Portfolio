@@ -59,6 +59,7 @@ const SECTIONS = [
       { name: "Groq", icon: "groq" },
       { name: "Anthropic", icon: "anthropic" },
       { name: "OpenCode", icon: "opencode" },
+      { name: "AntiGravity", icon: "antigravity" },
       { name: "OpenAI", icon: "openai" },
     ],
   },
@@ -73,7 +74,7 @@ function TechStack() {
 
   return (
     <div
-      className={`p-6 flex-1 min-h-0 backdrop-blur-sm border flex flex-col ${
+      className={`py-4 px-3 sm:py-6 sm:px-6 flex-1 min-h-0 backdrop-blur-sm border flex flex-col ${
         darkMode
           ? "bg-[#17171a] border-gray-500/40 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
           : "bg-white border-gray-500/40 shadow-[0_4px_12px_rgba(0,0,0,0.08)]"

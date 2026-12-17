@@ -20,22 +20,22 @@ function Contact() {
   const quickContacts = [
     {
       label: "Email",
-      sub: "rjmomong@gmail.com",
+      sub: "ehrvayn@gmail.com",
       icon: "bi-envelope",
-      url: "https://mail.google.com/mail/?view=cm&to=rjmomong@gmail.com",
+      url: "https://mail.google.com/mail/?view=cm&to=ehrvayn@gmail.com",
     },
     { label: "Reach me", sub: "099276485", icon: "bi-telephone" },
     {
       label: "Messenger",
       sub: "Chat with me",
       icon: "bi-messenger",
-      url: "https://m.me/ehrvayn.rayven.1",
+      url: "https://m.me/ehrvayn.rayven",
     },
   ];
 
   return (
     <div
-      className={`w-full flex-1 min-h-0 p-6 backdrop-blur-sm border flex flex-col gap-5 ${
+      className={`w-full flex-1 min-h-0 py-4 px-3 sm:py-6 sm:px-6 backdrop-blur-sm border flex flex-col gap-5 ${
         darkMode
           ? "bg-[#17171a] border-gray-500/40 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
           : "bg-white border-gray-500/40 shadow-[0_4px_12px_rgba(0,0,0,0.08)]"

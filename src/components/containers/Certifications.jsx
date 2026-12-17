@@ -38,7 +38,7 @@ function Certifications() {
         darkMode
           ? "bg-[#17171a] border-gray-500/40 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
           : "bg-white border-gray-500/40 shadow-[0_4px_12px_rgba(0,0,0,0.08)]"
-      } w-full flex-1 min-h-0 shadow-[0_0_6px_rgba(0,0,0,0.25)] border p-6 flex flex-col gap-4`}
+      } w-full flex-1 min-h-0 shadow-[0_0_6px_rgba(0,0,0,0.25)] border py-4 px-3 sm:py-6 sm:px-6 flex flex-col gap-4`}
     >
       <div className="flex items-center gap-2 shrink-0">
         <strong className="text-sm sm:text-base md:text-lg lg:text-lg xl:text-xl  uppercase font-mono font-bold tracking-tight">Certifications</strong>

@@ -50,14 +50,14 @@ function App() {
         </div>
         <Container4 />
         <ChatBot />
-
-        <footer
-          className={`mt-10 pt-6 border-t text-center text-[11px] font-mono 
-            ${darkMode ? "border-[#333333] text-gray-300" : "border-gray-200 text-gray-900"}`}
-        >
-          © Ehrvayn Rayven P. Olivera | Portfolio 2026
-        </footer>
       </div>
+
+      <footer
+        className={`w-full py-6 border-t text-center text-[11px] font-mono 
+          ${darkMode ? "bg-[#0e0e11] border-[#333333] text-gray-300" : "bg-white border-gray-200 text-gray-900"}`}
+      >
+        © Ehrvayn Rayven P. Olivera | Portfolio 2026
+      </footer>
     </>
   );
 }

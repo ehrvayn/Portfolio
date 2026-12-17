@@ -4,6 +4,7 @@ import Groq from "groq-sdk";
 import MyInfo from "../assets/info/MyInfo";
 import profilePic from "../assets/img/originalProfilePicture.png";
 import { BiSolidMessageDots } from "react-icons/bi";
+import { BiX } from "react-icons/bi";
 
 const groq = new Groq({
   apiKey: import.meta.env.VITE_GROQ_API_KEY,
@@ -28,7 +29,7 @@ function ChatBot() {
 
   useEffect(() => {
     if (!hasBeenOpened && !open) {
-      const timer = setTimeout(() => setShowBanner(true), 2000);
+      const timer = setTimeout(() => setShowBanner(true), 1000);
       return () => clearTimeout(timer);
     }
   }, [hasBeenOpened, open]);
@@ -91,7 +92,9 @@ function ChatBot() {
                 src={profilePic}
               />
               <div className="flex flex-col">
-                <span className="text-sm sm:text-base">Ehrvayn Rayven Olivera</span>
+                <span className="text-sm sm:text-base">
+                  Ehrvayn Rayven Olivera
+                </span>
                 <span className="flex items-center gap-1 text-xs font-normal">
                   <span className="w-2 h-2 rounded-full bg-green-500 inline-block"></span>
                   Online
@@ -168,10 +171,16 @@ function ChatBot() {
 
       {showBanner && !open && !hasBeenOpened && (
         <div
-          onClick={handleToggleChat}
-          className={`fixed bottom-24 right-6 px-4 py-2 shadow-lg cursor-pointer animate-bounce z-50 text-sm font-medium flex items-center gap-2
+          className={`fixed bottom-19 right-3 sm:bottom-24 sm:right-6 px-4 py-2 shadow-lg animate-bounce z-50 text-xs sm:text-sm font-medium flex items-center gap-2
             ${darkMode ? "bg-white text-black" : "bg-[#3e3e3e] text-white"}`}
         >
+          <button
+            className="text-lg cursor-pointer border absolute -left-3 bg-red-500 -top-3 "
+            onClick={() => setShowBanner(false)}
+          >
+            <BiX size={20} />
+          </button>
+
           Hey there! Wanna chat?
           <div
             className={`absolute -bottom-2 right-6 w-4 h-4 rotate-45 ${darkMode ? "bg-white" : "bg-[#3e3e3e]"}`}
@@ -181,9 +190,9 @@ function ChatBot() {
 
       <button
         onClick={handleToggleChat}
-        className={`fixed bottom-6 right-6 animate-bounce w-12 h-12 ${darkMode ? "bg-white hover:bg-gray-200 text-black" : "bg-[#3e3e3e] hover:bg-gray-600 text-white"}  shadow-lg flex items-center justify-center text-2xl cursor-pointer z-50 transition-all duration-300`}
+        className={`fixed bottom-6 right-6 w-9 h-9 sm:w-12 sm:h-12 ${darkMode ? "bg-white hover:bg-gray-200 text-black" : "bg-[#3e3e3e] hover:bg-gray-600 text-white"}  shadow-lg flex items-center justify-center text-2xl cursor-pointer z-50 transition-all duration-300`}
       >
-        {open ? "✕" : <BiSolidMessageDots size={35} />}
+        {open ? "✕" : <BiSolidMessageDots className="w-auto h-7 sm:h-10" />}
       </button>
     </>
   );
