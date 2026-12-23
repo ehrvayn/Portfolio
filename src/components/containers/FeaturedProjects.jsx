@@ -323,7 +323,7 @@ function FeaturedProjects() {
             key={project.name}
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${slideCount}: ${project.name}`}
-            className={`w-full shrink-0 snap-start snap-always border flex items-centerp p-5 transition-all duration-200 ${
+            className={`w-full shrink-0 snap-start snap-always border flex items-center p p-5 transition-all duration-200 ${
               darkMode
                 ? "bg-[#212124] border-gray-700 hover:border-gray-500"
                 : "bg-gray-50 border-gray-200 hover:border-gray-400"
