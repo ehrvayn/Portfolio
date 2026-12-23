@@ -42,6 +42,26 @@ body.dark ::-webkit-scrollbar-thumb:hover {
   background: #888;
 }
 
+html,
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 ::view-transition-old(root) {
   animation: none;
 }
@@ -84,5 +104,117 @@ body.dark ::-webkit-scrollbar-thumb:hover {
 
   to {
     clip-path: circle(var(--ripple-radius) at var(--ripple-x) var(--ripple-y));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.intro-loader) {
+    overflow: hidden;
+  }
+}
+
+.intro-loader__panel {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background-color: #0e0e11;
+  will-change: transform;
+}
+
+.intro-loader__panel--top {
+  top: 0;
+}
+
+.intro-loader__panel--bottom {
+  bottom: 0;
+}
+
+.intro-loader__content {
+  background-color: #0e0e11;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+}
+
+.intro-loader__title {
+  animation: intro-title-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  will-change: transform;
+}
+
+.intro-loader__fade {
+  animation: intro-fade-in 0.6s ease-out 0.15s both;
+}
+
+.intro-loader__delay-1 {
+  animation-delay: 0.3s;
+}
+
+.intro-loader__delay-2 {
+  animation-delay: 0.45s;
+}
+
+.intro-loader--exit .intro-loader__content {
+  animation: intro-content-out 0.28s ease-in forwards;
+}
+
+.intro-loader--exit .intro-loader__panel--top {
+  animation: intro-panel-top 0.72s cubic-bezier(0.76, 0, 0.24, 1) 0.12s
+    forwards;
+}
+
+.intro-loader--exit .intro-loader__panel--bottom {
+  animation: intro-panel-bottom 0.72s cubic-bezier(0.76, 0, 0.24, 1) 0.12s
+    forwards;
+}
+
+@keyframes intro-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-content-out {
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes intro-panel-top {
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes intro-panel-bottom {
+  to {
+    transform: translateY(101%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-loader {
+    display: none;
   }
 }

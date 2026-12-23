@@ -1,6 +1,25 @@
-import React, { useCallback, useLayoutEffect, useRef, useState } from "react";
+"use client";
+
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { GitHubCalendar } from "react-github-calendar";
 import { useDarkMode } from "../../context/DarkmodeProvider";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+// react-activity-calendar picks different initial state on the server vs the
+// browser (reduced-motion/loading checks), which breaks hydration. Only render
+// it on the client, matching the original client-only app.
+const emptySubscribe = () => () => {};
+const isClientSnapshot = () => true;
+const isServerSnapshot = () => false;
 
 // react-activity-calendar lays the grid out as:
 //   width = weeks * (blockSize + blockMargin) - blockMargin
@@ -15,9 +34,14 @@ export default function GithubContributions() {
   const { darkMode } = useDarkMode();
   const wrapRef = useRef(null);
   const [blockSize, setBlockSize] = useState(14);
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    isClientSnapshot,
+    isServerSnapshot,
+  );
 
   const customTheme = {
-    light: ["#e5e7eb", "#d1d5db", "#9ca3af", "#6b7280", "#374151"],
+    light: ["#d1d5db", "#9ca3af", "#6b7280", "#4b5563", "#1f2937"],
     dark: ["#1a1a1a", "#3f3f46", "#71717a", "#a1a1aa", "#e4e4e7"],
   };
 
@@ -48,7 +72,7 @@ export default function GithubContributions() {
     setBlockSize((prev) => (Math.abs(prev - next) < 0.01 ? prev : next));
   }, []);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     fit();
 
     const el = wrapRef.current;
@@ -112,16 +136,18 @@ export default function GithubContributions() {
           data-github-cal-wrap
           className="flex justify-center w-full"
         >
-          <GitHubCalendar
-            username="ehrvayn"
-            colorScheme={darkMode ? "dark" : "light"}
-            blockSize={blockSize}
-            theme={customTheme}
-            blockMargin={blockMargin}
-            fontSize={fontSize}
-            blockRadius={0}
-            showYearSelect
-          />
+          {isClient && (
+            <GitHubCalendar
+              username="ehrvayn"
+              colorScheme={darkMode ? "dark" : "light"}
+              blockSize={blockSize}
+              theme={customTheme}
+              blockMargin={blockMargin}
+              fontSize={fontSize}
+              blockRadius={0}
+              showYearSelect
+            />
+          )}
         </div>
       </div>
     </div>

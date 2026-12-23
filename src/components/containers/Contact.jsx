@@ -1,3 +1,5 @@
+"use client";
+
 import { useDarkMode } from "../../context/DarkmodeProvider";
 
 function Contact() {
@@ -24,7 +26,7 @@ function Contact() {
       icon: "bi-envelope",
       url: "https://mail.google.com/mail/?view=cm&to=ehrvayn@gmail.com",
     },
-    { label: "Reach me", sub: "099276485", icon: "bi-telephone" },
+    { label: "Reach me", sub: "(+63) 9984518831", icon: "bi-telephone" },
     {
       label: "Messenger",
       sub: "Chat with me",

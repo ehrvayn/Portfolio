@@ -1,13 +1,10 @@
-import { useMemo } from "react";
+"use client";
 
-const iconFiles = import.meta.glob("../assets/icons/*.svg", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
+import { useMemo } from "react";
+import iconFiles from "../assets/icons/icons.json";
 
 function loadIcon(name) {
-  const raw = iconFiles[`../assets/icons/${name}.svg`];
+  const raw = iconFiles[name];
   if (typeof raw !== "string") return null;
 
   const viewBox = raw.match(/viewBox="([^"]+)"/)?.[1] ?? "0 0 24 24";

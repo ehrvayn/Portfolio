@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 
 /**
@@ -31,6 +33,11 @@ export default function Halftone({
 }) {
   const canvasRef = useRef(null);
   const imageRef = useRef(null);
+  const onErrorRef = useRef(onError);
+
+  useEffect(() => {
+    onErrorRef.current = onError;
+  }, [onError]);
 
   const dot = dotColor ?? (darkMode ? "rgba(255,255,255,0.92)" : "rgba(0,0,0,0.88)");
   const bg = background ?? (darkMode ? "#000000" : "#ffffff");
@@ -168,7 +175,6 @@ export default function Halftone({
       }
     };
 
-    const onErrorRef = { current: onError };
     const onLoad = () => draw();
     const onImgError = (event) => onErrorRef.current?.(event);
 

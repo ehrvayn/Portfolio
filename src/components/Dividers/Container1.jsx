@@ -1,17 +1,15 @@
+"use client";
+
 import ProfilePic from "../../assets/img/originalProfilePicture.png";
 import Halftone from "../Halftone";
 import { useDarkMode } from "../../context/DarkmodeProvider";
-import AnimeBlack from "../../assets/vid/AnimeDark.mp4";
-import AnimeWhite from "../../assets/vid/AnimeLight.mp4";
 import { useRef, useState } from "react";
-import { IoSunny } from "react-icons/io5";
-import { IoMoon } from "react-icons/io5";
 import { FaLocationDot } from "react-icons/fa6";
+import ThemeToggle from "../ThemeToggle";
 
 function Container1() {
-  const { darkMode, toggleDarkMode } = useDarkMode();
+  const { darkMode } = useDarkMode();
   const videoRef = useRef(null);
-  const toggleBtnRef = useRef(null);
   const [isHovered, setIshovered] = useState(false);
   const handleMouseEnter = () => {
     if (videoRef.current) {
@@ -28,39 +26,6 @@ function Container1() {
     }
   };
 
-  const handleThemeToggle = () => {
-    const btn = toggleBtnRef.current;
-
-    if (!btn || !document.startViewTransition) {
-      toggleDarkMode();
-      return;
-    }
-
-    const rect = btn.getBoundingClientRect();
-
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-
-    document.documentElement.style.setProperty("--ripple-x", `${x}px`);
-    document.documentElement.style.setProperty("--ripple-y", `${y}px`);
-
-    const transition = document.startViewTransition(() => {
-      toggleDarkMode();
-    });
-
-    transition.ready.then(() => {
-      const endRadius = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y),
-      );
-
-      document.documentElement.style.setProperty(
-        "--ripple-radius",
-        `${endRadius}px`,
-      );
-    });
-  };
-
   return (
     <main className="flex items-center justify-center w-full">
       <div className="flex flex-col md:flex-row md:gap-5 items-center w-full">
@@ -71,7 +36,7 @@ function Container1() {
             onMouseLeave={handleMouseLeave}
           >
             <Halftone
-              src={ProfilePic}
+              src={ProfilePic.src}
               cell={9}
               gamma={10}
               levels={[0, 0.4]}
@@ -87,7 +52,7 @@ function Container1() {
 
             <video
               ref={videoRef}
-              src={darkMode ? AnimeBlack : AnimeWhite}
+              src={darkMode ? "/videos/AnimeDark.mp4" : "/videos/AnimeLight.mp4"}
               muted
               loop
               playsInline
@@ -146,24 +111,7 @@ function Container1() {
           </div>
         </div>
         <div className="pt-2 md:self-start self-center lg:pt-10">
-          <button
-            ref={toggleBtnRef}
-            onClick={handleThemeToggle}
-            aria-label="Toggle Theme"
-            className={`relative w-10 h-5 sm:w-11 sm:h-6 md:w-12 md:h-6 lg:w-14 lg:h-7 xl:w-16 xl:h-8  cursor-pointer rounded-full flex items-center px-1 shadow-inner transition-colors ${
-              darkMode ? "bg-zinc-800" : "bg-zinc-200"
-            }`}
-          >
-            <div
-              className={`w-4 h-4 sm:w-[18px] sm:h-[18px] md:w-5 md:h-5 lg:w-[22px] lg:h-[22px] xl:w-6 xl:h-6  rounded-full shadow-md transform flex items-center justify-center text-[11px] sm:text-[12px] md:text-[13px] lg:text-[15px] xl:text-[17px] ] transition-transform duration-300 ${
-                darkMode
-                  ? "translate-x-4 sm:translate-x-[18px] md:translate-x-5 lg:translate-x-[26px] xl:translate-x-8 bg-zinc-900"
-                  : "translate-x-0 bg-white"
-              }`}
-            >
-              {darkMode ? <IoMoon /> : <IoSunny />}
-            </div>
-          </button>
+          <ThemeToggle />
         </div>
       </div>
     </main>

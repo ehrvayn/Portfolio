@@ -1,3 +1,5 @@
+"use client";
+
 import { useDarkMode } from "../../context/DarkmodeProvider";
 
 function About() {
@@ -31,7 +33,7 @@ function About() {
             }`}
           >
             I build full-stack web and mobile apps, and I learn by doing. I use
-            AI tools to work smarter and build faster. Right now I'm looking for
+            AI tools to work smarter and build faster. Right now I&apos;m looking for
             a chance to apply my skills on a real project and learn how a team
             builds software.
           </p>

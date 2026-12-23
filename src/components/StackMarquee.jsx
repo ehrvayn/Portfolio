@@ -1,3 +1,5 @@
+"use client";
+
 import StackIcon from "./StackIcon";
 import { useDarkMode } from "../context/DarkmodeProvider";
 
