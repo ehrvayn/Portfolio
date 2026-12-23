@@ -1,6 +1,9 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { useDarkMode } from "../context/DarkmodeProvider";
 import ProfilePic from "../assets/img/originalProfilePicture.png";
+import ThemeToggle from "./ThemeToggle";
 
 function StickyHeader({ sentinelRef }) {
   const { darkMode } = useDarkMode();
@@ -28,15 +31,25 @@ function StickyHeader({ sentinelRef }) {
       `}
     >
       <div className="px-4 md:px-[100px] lg:px-[150px] xl:px-[180px] 2xl:px-[350px]">
-        <div className="flex items-center gap-2 py-2 md:py-4">
-          <img className="w-auto h-7 sm:h-8 md:h-10" src={ProfilePic}/>
-          <span
-            className={`font-display text-sm sm:text-base md:text-base lg:text-lg xl:text-lg 2xl:text-xl tracking-tight
+        <div className="flex items-center justify-between gap-2 py-2 md:py-4">
+          <div className="flex items-center gap-2 min-w-0">
+            <img
+              className="w-auto h-7 sm:h-8 md:h-10 shrink-0"
+              src={ProfilePic.src}
+              alt=""
+            />
+            <span
+              className={`font-display text-sm sm:text-base md:text-base lg:text-lg xl:text-lg 2xl:text-xl tracking-tight
               ${darkMode ? "text-gray-200" : "text-gray-900"}
             `}
-          >
-            Ehrvayn Rayven Olivera | Portfolio
-          </span>
+            >
+              Ehrvayn Rayven Olivera
+            </span>
+          </div>
+          <ThemeToggle
+            className="shrink-0"
+            tabIndex={visible ? 0 : -1}
+          />
         </div>
       </div>
     </header>

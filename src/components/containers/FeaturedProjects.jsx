@@ -1,5 +1,7 @@
+"use client";
+
 import { useDarkMode } from "../../context/DarkmodeProvider";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import NavsumaroImg from "../../assets/img/NavSumaroImg.png";
 import TechHubImg from "../../assets/img/TechHubImg.png";
 import PortfolioImg from "../../assets/img/PortfolioImg.png";
@@ -7,12 +9,7 @@ import InterviewSparkImg from "../../assets/img/InterviewSparkImg.png";
 import StartSmartImg from "../../assets/img/StartSmartImg.png";
 import MochikuImg from "../../assets/img/Mochiku-Img.png";
 
-function FeaturedProjects() {
-  const { darkMode } = useDarkMode();
-  const [hoveredIndex, setHoveredIndex] = useState(null);
-  const [expandedIndex, setExpandedIndex] = useState(null);
-
-  const projects = [
+const projects = [
     {
       name: "Mochiku",
       description:
@@ -99,31 +96,234 @@ function FeaturedProjects() {
     // },
   ];
 
+const slideCount = projects.length;
+
+function FeaturedProjects() {
+  const { darkMode } = useDarkMode();
+  const [hoveredIndex, setHoveredIndex] = useState(null);
+  const [expandedIndex, setExpandedIndex] = useState(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const currentIndexRef = useRef(0);
+  const trackRef = useRef(null);
+  const programmaticScrollRef = useRef(false);
+  const scrollSettleTimerRef = useRef(null);
+
+  const updateIndex = (index) => {
+    if (index === currentIndexRef.current) return;
+    currentIndexRef.current = index;
+    setCurrentIndex(index);
+  };
+
+  const stopProgrammaticScroll = () => {
+    programmaticScrollRef.current = false;
+    if (scrollSettleTimerRef.current) {
+      clearTimeout(scrollSettleTimerRef.current);
+      scrollSettleTimerRef.current = null;
+    }
+  };
+
+  const handleScroll = () => {
+    if (programmaticScrollRef.current) return;
+
+    const track = trackRef.current;
+    if (!track || track.children.length < 2) return;
+
+    const slides = track.children;
+    const step = slides[1].offsetLeft - slides[0].offsetLeft;
+    if (!step) return;
+
+    const nextIndex = Math.min(
+      slideCount - 1,
+      Math.max(0, Math.round(track.scrollLeft / step)),
+    );
+    updateIndex(nextIndex);
+  };
+
+  const goToSlide = (index) => {
+    const track = trackRef.current;
+    if (!track || track.children.length < 2) return;
+
+    const nextIndex = Math.min(slideCount - 1, Math.max(0, index));
+    const slides = track.children;
+    const step = slides[1].offsetLeft - slides[0].offsetLeft;
+    if (!step) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    updateIndex(nextIndex);
+
+    if (prefersReducedMotion) {
+      stopProgrammaticScroll();
+      track.scrollTo({ left: nextIndex * step, behavior: "auto" });
+      return;
+    }
+
+    programmaticScrollRef.current = true;
+    if (scrollSettleTimerRef.current) {
+      clearTimeout(scrollSettleTimerRef.current);
+    }
+    scrollSettleTimerRef.current = setTimeout(
+      stopProgrammaticScroll,
+      1000,
+    );
+    track.scrollTo({ left: nextIndex * step, behavior: "smooth" });
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.target !== event.currentTarget) return;
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goToSlide(currentIndexRef.current - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goToSlide(currentIndexRef.current + 1);
+    }
+  };
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    let lastWidth = track.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (track.clientWidth === lastWidth) return;
+      lastWidth = track.clientWidth;
+
+      const slides = track.children;
+      if (slides.length < 2) return;
+      const step = slides[1].offsetLeft - slides[0].offsetLeft;
+      track.scrollTo({ left: currentIndexRef.current * step, behavior: "auto" });
+    });
+
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const handleScrollEnd = () => {
+      if (!programmaticScrollRef.current) return;
+      stopProgrammaticScroll();
+
+      const slides = track.children;
+      if (slides.length < 2) return;
+      const step = slides[1].offsetLeft - slides[0].offsetLeft;
+      if (!step) return;
+
+      const settledIndex = Math.min(
+        slideCount - 1,
+        Math.max(0, Math.round(track.scrollLeft / step)),
+      );
+      updateIndex(settledIndex);
+    };
+
+    const cancelProgrammaticScroll = () => {
+      if (programmaticScrollRef.current) stopProgrammaticScroll();
+    };
+
+    track.addEventListener("scrollend", handleScrollEnd);
+    track.addEventListener("pointerdown", cancelProgrammaticScroll);
+    track.addEventListener("touchstart", cancelProgrammaticScroll, {
+      passive: true,
+    });
+    track.addEventListener("wheel", cancelProgrammaticScroll, {
+      passive: true,
+    });
+
+    return () => {
+      stopProgrammaticScroll();
+      track.removeEventListener("scrollend", handleScrollEnd);
+      track.removeEventListener("pointerdown", cancelProgrammaticScroll);
+      track.removeEventListener("touchstart", cancelProgrammaticScroll);
+      track.removeEventListener("wheel", cancelProgrammaticScroll);
+    };
+  }, []);
+
+  const focusRingClass = darkMode
+    ? "focus-visible:outline-gray-200"
+    : "focus-visible:outline-gray-900";
+
+  const navButtonClass = (disabled) =>
+    `w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${focusRingClass} ${
+      darkMode
+        ? "bg-gray-500/10 border-gray-600/30 text-gray-200"
+        : "bg-gray-100 border-gray-300 text-gray-900"
+    } ${
+      disabled
+        ? "opacity-35 cursor-not-allowed"
+        : `cursor-pointer ${darkMode ? "hover:bg-gray-500/20" : "hover:bg-gray-200"}`
+    }`;
+
   return (
     <section
-      className={`w-full backdrop-blur-sm border flex flex-col gap-6 py-4 px-3 sm:py-6 sm:px-6 ${
+      className={`w-full backdrop-blur-sm border flex flex-col gap-5 py-4 px-3 sm:py-6 sm:px-6 ${
         darkMode
           ? "bg-[#17171a] border-gray-500/40 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
           : "bg-white border-gray-500/40 shadow-[0_4px_12px_rgba(0,0,0,0.08)]"
       }`}
     >
-      <header>
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <h2
-              className={`text-sm sm:text-base md:text-lg lg:text-lg xl:text-xl  uppercase font-mono font-bold tracking-tight ${darkMode ? "text-gray-200" : "text-gray-900"}`}
-            >
-              Featured Projects
-            </h2>
-          </div>
+      <header className="flex items-center justify-between gap-2 sm:gap-3">
+        <h2
+          className={`text-sm sm:text-base md:text-lg lg:text-lg xl:text-xl  uppercase font-mono font-bold tracking-tight whitespace-nowrap ${darkMode ? "text-gray-200" : "text-gray-900"}`}
+        >
+          Featured Projects
+        </h2>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <span
+            aria-live="polite"
+            className={`font-mono text-[10px] sm:text-[11px] tabular-nums ${
+              darkMode ? "text-gray-400" : "text-gray-500"
+            }`}
+          >
+            {String(currentIndex + 1).padStart(2, "0")} /{" "}
+            {String(slideCount).padStart(2, "0")}
+          </span>
+          <button
+            type="button"
+            onClick={() => goToSlide(currentIndexRef.current - 1)}
+            disabled={currentIndex === 0}
+            aria-label="Previous project"
+            aria-controls="featured-projects-carousel"
+            className={navButtonClass(currentIndex === 0)}
+          >
+            <i className="bi bi-arrow-left text-sm" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => goToSlide(currentIndexRef.current + 1)}
+            disabled={currentIndex === slideCount - 1}
+            aria-label="Next project"
+            aria-controls="featured-projects-carousel"
+            className={navButtonClass(currentIndex === slideCount - 1)}
+          >
+            <i className="bi bi-arrow-right text-sm" aria-hidden="true" />
+          </button>
         </div>
       </header>
 
-      <div className="space-y-4 h-[60vh] lg:h-[800px] max-h-[800px] overflow-y-auto custom-scroll">
+      <div
+        ref={trackRef}
+        id="featured-projects-carousel"
+        tabIndex={0}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Featured projects"
+        onScroll={handleScroll}
+        onKeyDown={handleKeyDown}
+        className={`flex gap-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory no-scrollbar focus-visible:outline-2 focus-visible:outline-offset-2 ${focusRingClass}`}
+      >
         {projects.map((project, index) => (
           <article
-            key={index}
-            className={` border p-5 transition-all duration-200 ${
+            key={project.name}
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${slideCount}: ${project.name}`}
+            className={`w-full shrink-0 snap-start snap-always border flex items-centerp p-5 transition-all duration-200 ${
               darkMode
                 ? "bg-[#212124] border-gray-700 hover:border-gray-500"
                 : "bg-gray-50 border-gray-200 hover:border-gray-400"
@@ -138,7 +338,7 @@ function FeaturedProjects() {
                 } flex items-center justify-center`}
               >
                 <img
-                  src={project.image}
+                  src={project.image.src}
                   alt={project.name}
                   className={`h-full object-contain transition-transform duration-500 ${
                     hoveredIndex === index ? "scale-110" : "scale-100"
@@ -241,6 +441,31 @@ function FeaturedProjects() {
               </div>
             </div>
           </article>
+        ))}
+      </div>
+
+      <div
+        className="flex items-center justify-center"
+        role="group"
+        aria-label="Choose project"
+      >
+        {projects.map((project, index) => (
+          <button
+            key={project.name}
+            type="button"
+            onClick={() => goToSlide(index)}
+            aria-label={`Go to project ${index + 1}: ${project.name}`}
+            aria-current={currentIndex === index ? "true" : undefined}
+            className={`flex h-11 w-9 items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 ${focusRingClass}`}
+          >
+            <span
+              className={`block h-1.5 transition-all duration-300 ${
+                currentIndex === index
+                  ? `w-6 ${darkMode ? "bg-gray-200" : "bg-gray-900"}`
+                  : `w-2.5 ${darkMode ? "bg-gray-600 hover:bg-gray-400" : "bg-gray-300 hover:bg-gray-500"}`
+              }`}
+            />
+          </button>
         ))}
       </div>
     </section>

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import JSCert from "../../assets/img/JSCertificate.png";
 import DL1stSem from "../../assets/img/DL-1stSem.jpg";
@@ -47,7 +49,7 @@ function Certifications() {
       <div className="flex flex-col p-2 gap-3 max-h-[210px] overflow-y-auto ">
         {certifications.map((cert, index) => (
           <div
-            onClick={() => setSelectedImg(cert.img)}
+            onClick={() => setSelectedImg(cert.img.src)}
             key={index}
             className={`cursor-pointer p-4 pr-10 relative border ${
               darkMode
@@ -82,6 +84,7 @@ function Certifications() {
         >
           <img
             src={selectedImg}
+            alt="Certificate preview"
             className="w-[80%] h-[80%] object-contain rounded-lg"
           />
         </div>

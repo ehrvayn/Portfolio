@@ -1,15 +1,10 @@
+"use client";
+
 import { useState, useRef, useEffect } from "react";
 import { useDarkMode } from "../context/DarkmodeProvider";
-import Groq from "groq-sdk";
-import MyInfo from "../assets/info/MyInfo";
 import profilePic from "../assets/img/originalProfilePicture.png";
 import { BiSolidMessageDots } from "react-icons/bi";
 import { BiX } from "react-icons/bi";
-
-const groq = new Groq({
-  apiKey: import.meta.env.VITE_GROQ_API_KEY,
-  dangerouslyAllowBrowser: true,
-});
 
 function ChatBot() {
   const welcomeMessage = {
@@ -47,31 +42,40 @@ function ChatBot() {
   };
 
   const sendMessage = async () => {
-    if (!input.trim()) return;
+    const message = input.trim();
+    if (!message || loading) return;
 
-    const userMessage = { role: "user", text: input };
+    const userMessage = { role: "user", text: message };
     setMessages((prev) => [...prev, userMessage]);
     setInput("");
     setLoading(true);
 
     try {
-      const result = await groq.chat.completions.create({
-        model: "openai/gpt-oss-120b",
-        messages: [
-          { role: "system", content: MyInfo },
-          { role: "user", content: input },
-        ],
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message }),
       });
+      const result = await response.json().catch(() => null);
+      if (!response.ok) {
+        throw new Error(result?.error || "Chat request failed");
+      }
       const botMessage = {
         role: "bot",
-        text: result.choices[0].message.content,
+        text: result.text,
       };
       setMessages((prev) => [...prev, botMessage]);
     } catch (error) {
       console.log(error);
       setMessages((prev) => [
         ...prev,
-        { role: "bot", text: "Something went wrong. Try again!" },
+        {
+          role: "bot",
+          text:
+            error?.message && error.message !== "Chat request failed"
+              ? error.message
+              : "Something went wrong. Try again!",
+        },
       ]);
     }
     setLoading(false);
@@ -84,12 +88,13 @@ function ChatBot() {
           className={`fixed bottom-24 right-4 md:right-6 w-[90%] sm:max-w-sm md:w-auto h-[60vh] max-h-[500px] rounded-xl shadow-xl z-50 flex flex-col ${darkMode ? "bg-[#3e3e3e] text-white" : "border border-gray-200 bg-white"}`}
         >
           <div
-            className={`${darkMode ? "bg-[#3e3e3e] text-white border-b border-gray-500" : "bg-white text-black border-b border-gray-200"} p-4 flex justify-between items-center`}
+            className={`${darkMode ? "bg-[#272727] text-white border-b border-gray-700" : "bg-white text-black border-b border-gray-200"} p-4 flex justify-between items-center`}
           >
             <span className="font-semibold gap-3 flex items-center">
               <img
                 className="h-10 w-10 rounded-full object-cover border border-gray-300"
-                src={profilePic}
+                src={profilePic.src}
+                alt=""
               />
               <div className="flex flex-col">
                 <span className="text-sm sm:text-base">
@@ -115,7 +120,8 @@ function ChatBot() {
                 {msg.role === "bot" && (
                   <div className="flex items-center gap-1 mb-1">
                     <img
-                      src={profilePic}
+                      src={profilePic.src}
+                      alt=""
                       className="w-5 h-5 rounded-full object-cover border-1 border-gray-300"
                     />
                     <span
@@ -151,11 +157,12 @@ function ChatBot() {
           </div>
 
           <div
-            className={`${darkMode ? "bg-[#3e3e3e] text-white border-b border-gray-500" : "bg-white text-black border-b border-gray-200"} p-3 border-t flex gap-2`}
+            className={`${darkMode ? "bg-[#272727] text-white border-b border-gray-700" : "bg-white text-black border-b border-gray-200"} p-3 border-t flex gap-2`}
           >
             <input
               type="text"
               value={input}
+              maxLength={1000}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && sendMessage()}
               placeholder="Type a message..."

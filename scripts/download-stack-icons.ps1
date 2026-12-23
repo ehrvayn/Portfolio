@@ -56,3 +56,5 @@ foreach ($name in $icons.Keys) {
   Set-Content -Path (Join-Path $dest "$name.svg") -Value $svg -Encoding utf8 -NoNewline
   Write-Output "OK    $name ($ref)"
 }
+
+& node (Join-Path $PSScriptRoot "generate-stack-icons.mjs")

@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# next.js
+.next
+out
+next-env.d.ts
+.vercel
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

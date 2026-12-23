@@ -1,19 +1,21 @@
+"use client";
+
 import Container1 from "./components/Dividers/Container1";
 import Container2 from "./components/Dividers/Container2";
 import Container3 from "./components/Dividers/Container3";
 import Container4 from "./components/Dividers/Container4";
-import { useLayoutEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useDarkMode } from "./context/DarkmodeProvider";
 import ChatBot from "./components/ChatBot";
 import StackMarquee from "./components/StackMarquee";
 import StickyHeader from "./components/StickyHeader";
-import { useRef } from "react";
+import IntroLoader from "./components/IntroLoader";
 
 function App() {
   const { darkMode } = useDarkMode();
   const heroRef = useRef(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (darkMode) {
       document.body.classList.add("dark");
     } else {
@@ -23,6 +25,7 @@ function App() {
 
   return (
     <>
+      <IntroLoader />
       <StickyHeader sentinelRef={heroRef} />
       <div
         className={`${darkMode ? "bg-[#0e0e11] text-gray-200" : "bg-white"} w-full min-h-screen flex flex-col 
