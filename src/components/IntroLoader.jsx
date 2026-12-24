@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const LOAD_DURATION = 1100;
-const HOLD_DURATION = 150;
+const HOLD_DURATION = 500;
 const EXIT_DURATION = 850;
 
 function IntroLoader() {
@@ -71,7 +71,7 @@ function IntroLoader() {
       <div className="intro-loader__content relative z-10 flex h-full flex-col text-gray-200">
         <div className="intro-loader__fade flex items-center justify-between px-5 py-5 font-mono text-[9px] uppercase tracking-[0.3em] text-gray-400 sm:px-8 sm:py-6 sm:text-[10px]">
           <span>Portfolio / 2026</span>
-          <span className="hidden sm:inline">Naga City, PH</span>
+          <span className="hidden sm:inline">Naga City, Philippines</span>
         </div>
 
         <div className="flex flex-1 flex-col items-center justify-center px-5 text-center">
